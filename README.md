@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/mallow-mascot.png" width="160" height="160" alt="Mallow, a smiling marshmallow wearing music headphones" />
+
 # mallow.
 
 **Music feels good.**
