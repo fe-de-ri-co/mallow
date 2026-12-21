@@ -1,270 +1,129 @@
 <div align="center">
 
-  <img src="native/assets/app-icons/icon.png" width="128" height="128" alt="Mochy icon"/>
+# mallow.
 
-  <h1>Mochy Desktop</h1>
+**Music feels good.**
 
-  <sub>wallahi its still on alpha</sub>
-  <br/><br/>
+An open-source desktop music player with a Windows-first focus.
 
-<p align="center">
-  <a href="https://github.com/ryukeicii/Mochy-Desktop/releases">
-    <img src="https://shieldcn.dev/github/downloads/ryukeicii/Mochy-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=fab387" alt="Downloads">
-  </a>
-  <a href="https://github.com/ryukeicii/Mochy-Desktop/stargazers">
-    <img src="https://shieldcn.dev/github/stars/ryukeicii/Mochy-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=f9e2af" alt="Stars">
-  </a>
-  <a href="https://github.com/ryukeicii/Mochy-Desktop/releases/latest">
-    <img src="https://shieldcn.dev/github/release/ryukeicii/Mochy-Desktop.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=cba6f7" alt="Release">
-  </a>
-  <a href="#hhhh-how-to-install-3">
-    <img src="https://shieldcn.dev/badge/Desktop-macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logoColor=94e2d5" alt="macOS, Windows and Linux">
-  </a>
-  <a href="https://github.com/realidkroo/mochy-music">
-    <img src="https://shieldcn.dev/badge/Android-Get%20the%20app-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=android&logoColor=a6e3a1" alt="Mochy for Android">
-  </a>
-  <a href="https://discord.gg/4DAafDMxZb">
-    <img src="https://shieldcn.dev/badge/Discord-Join%20Server-313244.svg?mode=dark&radius=999&font=geist&split=true&height=28&fontSize=13&labelColor=1e1e2e&labelTextColor=ffffff&color=313244&valueColor=ffffff&logo=discord&logoColor=b4befe" alt="Mochy's Bar">
-  </a>
-</p>
+[Build status](https://github.com/fe-de-ri-co/mallow/actions) · [Releases](https://github.com/fe-de-ri-co/mallow/releases) · [License](LICENSE)
+
 </div>
 
-# Desktop version development is paused until version 11 of the main app is released
-> [!WARNING]
-> Mochy Desktop is still in alpha, expect some bugs! Reporting them helps a lot.
+> **Early development — 0.1.0 milestone.** Mallow is an independent fork of [Mochy Desktop](https://github.com/ryukeicii/Mochy-Desktop). The project is experimental, not ready for everyday use, and currently uses the original engine and interface. Windows compatibility is being tested; there is no stable Mallow release yet.
 
----
+## About
 
+Mallow aims to combine an expressive, modern listening experience with reliable desktop playback and a useful personal music library. Windows x64 is our first target. We are starting with the Rust-based Mochy Desktop engine, then progressively shaping Mallow's own identity and functionality.
 
-## Hhhh-how t..tt.to installl????
+The original desktop engine includes native GPU rendering, audio playback, local-file support and metadata, animated visual elements, and connections to external music and lyrics providers. These are inherited capabilities, not independently validated Mallow features. Provider availability and compatibility may vary.
 
-1. Open the [latest release](https://github.com/ryukeicii/Mochy-Desktop/releases/latest).
-2. Download the file for your computer from the table below.
-3. Open it and you're in. Mochy checks for new versions by itself and updates in place
+## Roadmap
 
-| Your computer | Download |
-|---|---|
-| **Windows 10 or 11** | `Mochy-<version>-win64.exe`, or `Mochy-<version>-windows-x64.zip` if you'd rather unzip it |
-| **Old 32-bit Windows** | `Mochy-<version>-win32.exe` or `Mochy-<version>-windows-x86.zip` |
-| **Mac with Apple Silicon (M1 and newer)** | `Mochy-<version>-arm64.dmg` |
-| **Intel Mac** | `Mochy-<version>-x86_64.dmg`, or `Mochy-<version>-universal.dmg` which runs on both |
-| **Debian, Ubuntu, Mint, Pop!_OS** | `mochy_<version>_amd64.deb` |
-| **Fedora, Nobara** | `mochy-<version>-1.x86_64.rpm` |
-| **Arch, EndeavourOS, Manjaro, CachyOS** | `mochy-<version>-1-x86_64.pkg.tar.zst` |
-| **Any other Linux (x64)** | `Mochy-<version>-linux-x64.tar.gz` |
-| **Linux on ARM** | Build it yourself, see [How to build it yourself](#how-to-build-it-yourself) |
+| Milestone | Goals |
+| --- | --- |
+| 0.1 | Establish a reproducible Windows x64 build and validate startup on real hardware |
+| 0.2 | Improve graphics compatibility, diagnostics and playback stability |
+| 0.3 | Separate application identity, settings and updates from the upstream app |
+| 0.4 | Explore Mallow's own desktop interface and listening experience |
+| 0.5 | Explore library improvements, metadata and workflow features for music enthusiasts |
 
-On a Mac, open the `.dmg` and drag Mochy into Applications. On Linux, install the `.deb`, `.rpm`, or `.pkg.tar.zst` with your package manager (or unpack the `.tar.gz` into `~/.local/bin`). The Linux packages don't update themselves, so grab the new one the same way when there's an update.
+This is a proposed roadmap, not a release schedule. Other platforms inherited from upstream are not currently Mallow's testing priority.
 
-> [!TIP]
-> Only download Mochy from the releases page of this repo. A random link somewhere else could be a modified app, 
+## Experimental Windows build
 
-### Animated covers need ffmpeg
+The development branch is [`dev/windows-x64`](https://github.com/fe-de-ri-co/mallow/tree/dev/windows-x64). Our dedicated [Windows x64 workflow](https://github.com/fe-de-ri-co/mallow/actions/workflows/mallow-windows-x64.yml) builds the original native player without changing its source.
 
-Animated album covers are decoded by `ffmpeg`. Without it, covers stay still and everything else works fine.
+When a run succeeds:
 
-| System | Command |
-|---|---|
-| macOS | `brew install ffmpeg` |
-| Windows | `winget install ffmpeg` |
-| Linux | Your distro's `ffmpeg` package, like `sudo apt install ffmpeg` |
+1. Open the successful run in [GitHub Actions](https://github.com/fe-de-ri-co/mallow/actions).
+2. Download the artifact named **mallow-windows-x64-baseline**.
+3. Extract the archive and review `BUILD-INFO.txt`, `SHA256.txt` and the included license.
+4. Use the isolated test procedure below rather than launching into your existing Mochy profile.
 
----
+Artifacts are temporary development builds, not signed installers or stable releases. The initial executable is named `Mallow-baseline-x64.exe`; its UI, data layout and updater still belong to the upstream implementation. Do not rely on the inherited updater for Mallow releases.
 
-# FAQ
+### Windows startup diagnostics
 
-**Q: Do I need the phone app?**
+Close any running baseline instance before each test. Open PowerShell in the extracted artifact directory and use a separate data directory:
 
-A: Nope, Mochy Desktop works on its own. If you do have Mochy on your phone, pair them in Settings → Device integration and they keep each other in sync.
-
-**Q: My Mac says Mochy can't be opened because it can't check it for malware**
-
-A: Mochy isn't notarized by Apple (that costs money every year). Open System Settings → Privacy & Security, scroll down and press **Open Anyway** next to Mochy. You only do this once.
-
-**Q: Windows says it protected my PC**
-
-A: Same thing, the app isn't signed with a paid certificate. Press **More info**, then **Run anyway**.
-
-**Q: Covers don't move**
-
-A: Install ffmpeg, see [Animated covers need ffmpeg](#animated-covers-need-ffmpeg). Data saver keeps them still too.
-
-**Q: The window doesn't open on Linux**
-
-A: Mochy draws with Vulkan, so your graphics driver needs Vulkan support (`mesa-vulkan-drivers` / `vulkan-radeon` / `vulkan-intel`, or the proprietary NVIDIA driver). If Wayland misbehaves on your compositor, try `WAYLAND_DISPLAY= mochy` to compare under XWayland.
-
-**Q: Where's my data?**
-
-A: All on your computer. On Linux it's `~/.local/share/Mochy`, and nothing is sent to a server of ours, because there isn't one.
-
-**Q: Can I contribute?**
-
-A: Ofc! See [Contributing](#contributing).
-
----
-
-## How to build it yourself
-
-You only need this if you want to change the code or you're on a system without a download (like Linux on ARM).
-
-### What you need
-
-- [Rust](https://rustup.rs), the latest stable
-- About 10 GB free disk space, the first build downloads a lottt
-- Internet for the first build
-- **Mac:** Apple's command line tools (`xcode-select --install`)
-- **Windows:** [Visual Studio Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with **Desktop development with C++** ticked
-- **Linux:** the build packages for your distro, see below
-
-### Steps
-
-```bash
-git clone https://github.com/ryukeicii/Mochy-Desktop.git
-cd Mochy-Desktop/native
-cargo run --release
+```powershell
+$env:MOCHY_DATA_DIR = Join-Path $env:LOCALAPPDATA "MallowDev"
+.\Mallow-baseline-x64.exe
 ```
 
-First build takes a while, the next ones are much faster. The app lands in `native/target/release/mochy-native` (`mochy-native.exe` on Windows).
+If the window remains black, close it and try one of the following options at a time:
 
-### Building on Linux
-
-Install the build packages for your distro first.
-
-**Debian, Ubuntu, Linux Mint, Pop!_OS**
-
-```bash
-sudo apt update && sudo apt install -y \
-  build-essential pkg-config \
-  libasound2-dev libfontconfig1-dev libxkbcommon-dev libwayland-dev \
-  libx11-dev libxcursor-dev libxrandr-dev libxi-dev libvulkan-dev
+```powershell
+.\Mallow-baseline-x64.exe --backend dx12
+.\Mallow-baseline-x64.exe --backend vulkan
+.\Mallow-baseline-x64.exe --software
 ```
 
-**Fedora, Nobara and other RHEL-based distros**
+DirectX 12 is already preferred by the inherited Windows graphics engine. The optional switches explicitly choose a backend or request a software adapter; availability depends on the system.
 
-```bash
-sudo dnf install -y \
-  gcc gcc-c++ make pkgconf-pkg-config \
-  alsa-lib-devel fontconfig-devel libxkbcommon-devel wayland-devel \
-  libX11-devel libXcursor-devel libXrandr-devel libXi-devel vulkan-loader-devel
+The inherited diagnostic log is located at:
+
+```text
+%LOCALAPPDATA%\MallowDev\Mochy\mochy.log
 ```
 
-**Arch, EndeavourOS, Manjaro, CachyOS**
+A new launch may rotate the previous log to `mochy.prev.log`. When reporting a problem, include the Windows version, GPU model, driver version, selected rendering mode and relevant log excerpts. Remove personal data and credentials before sharing logs.
 
-```bash
-sudo pacman -S --needed \
-  base-devel pkgconf \
-  alsa-lib fontconfig libxkbcommon wayland \
-  libx11 libxcursor libxrandr libxi vulkan-icd-loader vulkan-headers
+## Build from source
+
+Requirements for Windows development:
+
+- Git
+- [Rust](https://rustup.rs/) (stable toolchain)
+- [Visual Studio C++ Build Tools](https://visualstudio.microsoft.com/visual-cpp-build-tools/) with the Desktop development with C++ workload
+- Internet access for the initial dependency download
+
+```powershell
+git clone --branch dev/windows-x64 https://github.com/fe-de-ri-co/mallow.git
+cd mallow/native
+rustup target add x86_64-pc-windows-msvc
+cargo build --locked --release --target x86_64-pc-windows-msvc --bin mochy-native
 ```
 
-**openSUSE Tumbleweed and Leap**
+The compiled executable is located at `native/target/x86_64-pc-windows-msvc/release/mochy-native.exe` relative to the repository root.
 
-```bash
-sudo zypper install -y \
-  gcc gcc-c++ make pkg-config \
-  alsa-devel fontconfig-devel libxkbcommon-devel wayland-devel \
-  libX11-devel libXcursor-devel libXrandr-devel libXi-devel vulkan-devel
+For development checks from the `native` directory:
+
+```powershell
+cargo check --locked
+cargo test --locked
 ```
 
-Then build it, or let the helper script install the packages, build Mochy and add it to your app launcher in one go:
-
-```bash
-cargo build --release --manifest-path native/Cargo.toml   # build only
-./scripts/build-linux.sh --deps --install                 # or everything at once
-```
-
-### Optional keys
-
-Mochy builds fine without these, people then type their own under Settings → Integrations. To bake them in, set them in your terminal before building (or as repository secrets for the GitHub workflow):
-
-```bash
-export LASTFM_API_KEY=...
-export LASTFM_SECRET=...
-export DISCORD_CLIENT_ID=...
-```
-
-Never commit your keys.
-
-### Check your change
-
-```bash
-cd native
-cargo check    # does it compile?
-cargo test     # engine, toolkit and layout tests
-```
-
-Use `cargo run` (a dev build) while you're playing around, it compiles much much faster. Judge smoothness on a `--release` build.
-
----
+Some inherited integrations may require optional provider credentials. Never commit API keys, passwords or tokens.
 
 ## Contributing
 
-Want to send a fix? The short version:
+We intend to keep changes focused and reviewable:
 
-1. Fork, make a short branch, keep one fix or feature per pull request.
-2. Match the code around you. make comment readable lol. says why, not what.
-3. Test it on your system, then open the pull request.
+- Use a development branch and a pull request.
+- Preserve upstream copyright and attribution notices.
+- Document intentional behavior changes and test on Windows when relevant.
+- Keep provider integrations compliant with applicable service terms.
 
-> [!NOTE]
-> AI written code is fine, blind AI slop is not. Read it, run it and understand it before you send it.
+The project remains open source and free. New features and visual changes will be introduced only after the baseline is working.
 
-Found a bug? Report it on [issues](https://github.com/ryukeicii/Mochy-Desktop/issues) with your Mochy version, your system (macOS, Windows or which Linux distro), and what happened. Running Mochy from a terminal prints what went wrong, so paste that too, plus a screenshot if you can.
+## Credits and acknowledgements
 
----
+Mallow builds upon [Mochy Desktop](https://github.com/ryukeicii/Mochy-Desktop) and [Mochy Music](https://github.com/realidkroo/Mochy-Music). Thanks to their authors and contributors for the original design, playback, native graphics infrastructure and device integration work.
 
-## Disclaimer
+The original project also acknowledges the following open-source projects and contributors; Mallow retains these credits:
 
-Mochy is an independent, unofficial project made for personal and educational use. It is provided as is, without warranty of any kind.
+- [AutoEq](https://github.com/jaakkopasanen/AutoEq), [Inter](https://github.com/rsms/inter) (Rasmus Andersson).
+- [wgpu](https://github.com/gfx-rs/wgpu), [winit](https://github.com/rust-windowing/winit), [cosmic-text](https://github.com/pop-os/cosmic-text), [taffy](https://github.com/DioxusLabs/taffy).
+- [Symphonia](https://github.com/pdeljanov/Symphonia), [cpal](https://github.com/RustAudio/cpal), [resvg](https://github.com/linebender/resvg), [Lindera](https://github.com/lindera/lindera).
+- [Tokio](https://github.com/tokio-rs/tokio), [reqwest](https://github.com/seanmonstar/reqwest), [lofty](https://github.com/Serial-ATA/lofty-rs), [rusqlite](https://github.com/rusqlite/rusqlite), [mdns-sd](https://github.com/keepsimple1/mdns-sd), [ring](https://github.com/briansmith/ring).
 
-- Mochy is fully open source and made purely for educational and personal use. That's why we don't sell or monetize it, and we have no plans to. Thanks!
-- We deeply respect the hard work of artists, musicians and content creators. Without them there is no Mochy either. Please subscribe to Apple Music or YouTube Premium to support the creators you listen to.
-- It is **not affiliated with, endorsed by, or sponsored by** YouTube, YouTube Music, Google, Apple, Last.fm, ListenBrainz, Discord or any other service it can connect to. All names, logos and brands belong to their respective owners.
-- Mochy does not host, store or distribute any music. Everything is fetched from third-party services when you ask for it, and those services can change or stop working at any time.
-- You are responsible for how you use the app, including the terms of service of the accounts and services you connect and the copyright laws where you live.
+Inherited lyrics integrations acknowledge [Better Lyrics API](https://github.com/better-lyrics/api) by [Boidushya](https://github.com/boidushya), [LyricsPlus](https://github.com/ibratabian17/LyricsPlus) by Ibra Al Tabian, [SimpMusic Lyrics](https://github.com/maxrave-dev/SimpMusic) by maxrave-dev, [LRCLIB](https://github.com/tranxuanthang/lrclib) by tranxuanthang, [Unison Lyrics](https://github.com/better-lyrics/unison) and [lrc.red](https://lrc.red).
 
----
+## License and disclaimer
 
-## Forking Mochy
+Mallow is licensed under the [GNU General Public License v3.0](LICENSE), with existing upstream notices and third-party licenses preserved. The project is independent, unofficial and provided without warranty.
 
-Forks are welcome, that's what open source is for! Just two asks:
+Mallow does not operate a music hosting or distribution service. Users are responsible for the lawful use of their local files and for complying with the terms of any external music services they connect to. Mallow is not endorsed by those services or their owners. Please support artists, musicians and other rights holders through authorized music services and purchases.
 
-- **Keep the credit.** If you rename it, please keep the credits of this app and of the projects that made Mochy possible.
-- **Keep it free.** Mochy is not monetized and never will be. Please don't put features behind a paywall. A donation page is fine.
-
----
-
-## These incredible projects helped mochy a lot! check them out too :3
-
-- **[Mochy Music](https://github.com/realidkroo/mochy-music)**, the Android app this one comes from. The design, the transport animations and the Mochy Link protocol all started there.
-- **[AutoEq](https://github.com/jaakkopasanen/AutoEq)** ([Web](https://autoeq.app)), the headphone equalizer profiles.
-- **[Inter](https://github.com/rsms/inter)** by [rsms](https://github.com/rsms), the typeface.
-- **[wgpu](https://github.com/gfx-rs/wgpu)**, drawing on Metal, DirectX 12 and Vulkan from one codebase.
-- **[winit](https://github.com/rust-windowing/winit)**, the window and input.
-- **[cosmic-text](https://github.com/pop-os/cosmic-text)**, text shaping and font fallback.
-- **[taffy](https://github.com/DioxusLabs/taffy)**, flexbox and grid layout.
-- **[Symphonia](https://github.com/pdeljanov/Symphonia)** and **[cpal](https://github.com/RustAudio/cpal)**, decoding and playing the audio.
-- **[resvg](https://github.com/linebender/resvg)**, the icons.
-- **[Lindera](https://github.com/lindera/lindera)**, Japanese lyric readings.
-- **[Tokio](https://github.com/tokio-rs/tokio)** and **[reqwest](https://github.com/seanmonstar/reqwest)**, talking to YouTube Music, the lyrics sites and everything else.
-- **[lofty](https://github.com/Serial-ATA/lofty-rs)**, reading tags and artwork from your local files.
-- **[rusqlite](https://github.com/rusqlite/rusqlite)**, reading the phone's library when it syncs.
-- **[mdns-sd](https://github.com/keepsimple1/mdns-sd)** and **[ring](https://github.com/briansmith/ring)**, finding your phone on the wi-fi and pairing with it safely.
-
----
-
-## Open source APIs mochy talks to!!
-
-These are the open source APIs mochy gets its lyrics from. They r free for everyone because of these good people, so go give them a star!
-
-- **Better Lyrics API** by [Boidushya](https://github.com/boidushya) ([repos](https://github.com/better-lyrics/api))
-- **LyricsPlus** by [Ibra Al Tabian](https://github.com/ibratabian17) ([repos](https://github.com/ibratabian17/LyricsPlus))
-- **SimpMusic Lyrics** by [maxrave-dev](https://github.com/maxrave-dev) ([repos](https://github.com/maxrave-dev/SimpMusic))
-- **LRCLIB** by [tranxuanthang](https://github.com/tranxuanthang) ([repos](https://github.com/tranxuanthang/lrclib) / [Website](https://lrclib.net/))
-- **Unison Lyrics** ([repos](https://github.com/better-lyrics/unison))
-- **lrc.red** ([Web](https://lrc.red)), word timed lyrics for millions of songs, free for everyone
-
----
-
-<div align="center">
-  <sub>star the repo plssss apreciate it!!!!!</sub>
-</div>
