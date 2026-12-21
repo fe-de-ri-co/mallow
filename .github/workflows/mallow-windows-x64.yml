@@ -1,0 +1,52 @@
+name: Mallow - Windows x64 baseline
+
+on:
+  push:
+    branches:
+      - dev/windows-x64
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Compile the original native player
+        working-directory: native
+        run: cargo build --locked --release --target x86_64-pc-windows-msvc --bin mochy-native
+
+      - name: Package baseline
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path dist | Out-Null
+          Copy-Item native/target/x86_64-pc-windows-msvc/release/mochy-native.exe dist/Mallow-baseline-x64.exe
+          Copy-Item LICENSE dist/LICENSE
+          @(
+            "Mallow baseline: unmodified Mochy Desktop engine and interface"
+            "Source: https://github.com/${{ github.repository }}/tree/${{ github.sha }}"
+            "For isolated testing, set MOCHY_DATA_DIR to a separate directory before starting."
+            "Diagnostic options: --backend dx12, --backend vulkan, --software"
+            "No Windows GUI test or code signing is performed by this workflow."
+          ) | Set-Content -Encoding utf8 dist/BUILD-INFO.txt
+          Get-FileHash dist/Mallow-baseline-x64.exe -Algorithm SHA256 | Format-List | Out-File dist/SHA256.txt
+
+      - name: Upload Windows x64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mallow-windows-x64-baseline
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
